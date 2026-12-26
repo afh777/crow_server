@@ -99,7 +99,8 @@ int main() {
 //dinning room route
 CROW_ROUTE(app, "/neopixel")([]() {
     crow::response res;
-    res.set_static_file_info("static/neopixel/index.html", "text/html; charset=utf-8");
+    // Serve the same React build as the home and Lights pages.
+    res.set_static_file_info("static/react/index.html", "text/html; charset=utf-8");
     return res;
 });
 
