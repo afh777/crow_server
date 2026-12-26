@@ -56,6 +56,28 @@
   }
 }
 
+.home-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.home-nav a {
+  padding: 0.6rem 1rem;
+  border: 1px solid #63836c;
+  border-radius: 6px;
+  background: #26382d;
+  color: #e7f2e9;
+  text-decoration: none;
+}
+
+.home-nav a:hover,
+.home-nav a:focus-visible {
+  background: #36513f;
+}
+
 #center {
   display: flex;
   flex-direction: column;

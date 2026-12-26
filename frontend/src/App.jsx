@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import './App.css'
 
 export default function App() {
   const [status, setStatus] = useState('Checking connection…')
@@ -32,10 +33,12 @@ export default function App() {
   return (
       <main>
         <h1>Melia's World</h1>
-        <p role="status">{status}</p>
-        <nav aria-label="Home">
+        <nav className="home-nav" aria-label="Home">
           <a href="/page2">Lights</a>
           <a href="/fellowship">Fellowship of the Unhinged</a>
+          <a href="/login">Log in</a>
+          <a href="/register">Register</a>
+          <a href="/neopixel">Dinning Room</a>
         </nav>
       </main>
   )

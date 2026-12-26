@@ -21,16 +21,10 @@ int main() {
 //main page
 	CROW_ROUTE(app, "/")([](){
 		
-		std::ifstream file("public/index.html");
-		
-		if (!file) {
-			return crow::response(404);
-		}
+    crow::response page;
+    page.set_static_file_info("static/react/index.html", "text/html; charset=utf-8");
+    return page;
 
-		std::stringstream buffer;
-		buffer << file.rdbuf();
-
-		return crow::response(buffer.str());
 	});
 
 
@@ -63,17 +57,10 @@ int main() {
 
 //LED page
 	CROW_ROUTE(app, "/page2")([](){
+        crow::response page;
+        page.set_static_file_info("static/react/index.html", "text/html; charset=utf-8");
+        return page;
 
-		std::ifstream file("public/page2.html");
-		
-		if (!file) {
-			return crow::response(404);
-		}
-
-		std::stringstream buffer;
-		buffer << file.rdbuf();
-
-		return crow::response(buffer.str());
 	});
 
 //game page
@@ -108,6 +95,13 @@ int main() {
 
 		return res;
 	});
+
+//dinning room route
+CROW_ROUTE(app, "/neopixel")([]() {
+    crow::response res;
+    res.set_static_file_info("static/neopixel/index.html", "text/html; charset=utf-8");
+    return res;
+});
 
 
 //register button route
